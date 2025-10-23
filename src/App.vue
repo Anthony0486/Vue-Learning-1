@@ -1,65 +1,107 @@
 <template>
-  <h1 :style="{color: count >= 5 ? 'teal' : 'red'}">Hello from vue</h1> 
-  <!-- ":syle=" permet d'ajouter du style à un objet (condition ternaire possible), ":class=" permet d'ajouter une classe à un objet (condition possible avec booléen) -->
-  <p v-bind:id="count-3">Compteur : {{ count }}</p> 
-  <!-- "v-bind:id="" ou ":id=" Permet de rendre un id dynamique qui prend la valeur de la variable -->
-  <button v-on:click="increment">Incrémenter</button>
-  <button @click="decrement">Décrémenter</button>
-  <!-- "v-on:click=" ou "@click" remplace le .addeventlistener + l'event -->
-  <div v-if="count >= 5">Bravo vous avez cliqué plus de 5 fois</div>
-  <div v-else>Vous avez cliqué moins de 5 fois</div>
-  <hr>   <!-- "<hr> séparateur thématique-->
-  <!-- "v-if=/v-else" condition qui ajoute ou supprime l'element dans le DOM "v-show:/v-hide:" ajoute ou enlève une classe CSS pour afficher ou non le contenu -->
-  <button @click="sortMovies">Réorganiser</button>
-  <form action="" @submit.prevent="addMovie">
-      <!-- "@submit=" ajoute une fonction ici addMovie au formulaire, "".prevent" remplace le preventDefault de la fonction -->
-    <input type="text" placeholder="Nouveau film" v-model="movieName"> {{ movieName }}
-    <button>Ajouter film</button>
-  </form>
-  <ul>
-    <li v-for="movie in movies"
-    :key="movie"  
-    >   <!-- ":key=" nécéssaire dans le cas ou on utilise une for afin que vue déplace les éléments du DOM au lieu de les réécrire -->
-    {{ movie }} 
-      <button @click="deleteMovie(movie)">Supprimer film</button>
-    </li>
-  </ul>
+<h1>Ma To-do List</h1>
+<hr>
+<form action="" @submit.prevent="addTask">
+    <input type="text" placeholder="Ecrire une tâche" v-model="taskName"> 
+    <button :disabled="taskName == 0" @click="addTask">Ajouter tâche</button>
+</form>
+<div v-if="tasks.length == 0" style="text-align: center;">Vous n'avez aucunes tâche à faire :(</div>
+<div v-esle>
+<ul>
+    <li 
+    v-for="task in sortedTasks()"
+    :key="task.date"
+    :class="{completed: task.completed}"
+    >
+     <label>
+        <input type="checkbox" v-model="task.completed">
+        {{ task.title }}
+     </label>
+    <button v-on:click="deleteTask(task)">Supprimer tâche</button>
+</li>
+</ul>
+<label>
+    <input type="checkbox" v-model="hideCompleted">
+    Masquer les tâches terminées
+</label>
+</div>
 </template>
 
 <script setup>
 import {ref} from 'vue'
-// ref permet de rendre la variable, l'objet ou le tableau en référence réactive ce qui permet de mettre à jour l'élément en direct
-const count = ref(0)
-const movieName = ref('')
-const movies = ref([
-  "Top Gun",
-  "Willow",
-  "Les Goonies",
-  "Robin des bois"
-])
 
-const increment = () => {
-  count.value++
+const hideCompleted = ref(false)
+
+const taskName = ref('')
+
+const tasks = ref([{
+    title: 'Tâche de test',
+    completed: true,
+    },
+    {date: 1,
+    title: 'Tâche de test',
+    completed: false,
+    date: 2
+}])
+
+const addTask = () => {
+    tasks.value.push({
+        title : taskName.value,
+        completed : false,
+        date : Date.now() 
+    })
+    taskName.value = ''
 }
 
-const decrement = () => {
-  count.value--
+const deleteTask = (task) => {
+    tasks.value = tasks.value.filter(t => t != task)
 }
 
-const sortMovies = () => {
-  movies.value.sort((a,b) => a > b ? 1: -1)
+const sortedTasks = () => {
+    const sortedTasks = tasks.value.toSorted((a, b) => a.completed > b.completed ? 1 : -1)
+    if (hideCompleted.value == true) {
+        return sortedTasks.filter(t => t.completed == false)
+    }
+    return sortedTasks
 }
 
-const deleteMovie = (movie) => {
-  movies.value = movies.value.filter(m => m != movie)
-}
 
-const addMovie = () => {
-  // event.preventDefault() si je n'utilise pas l'attribut prevent de vue directment dans la balise form
-  movies.value.push(movieName.value)
-  movieName.value = ""
-}
 
 
 </script>
 
+<style>
+h1 {
+    text-align: center;
+    color: teal;
+}
+
+form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+ul {
+    text-align: center;
+    list-style: none;
+}
+
+
+input {
+    background-color: gray;
+    
+    }
+
+button {
+    background-color: teal;
+    color: aliceblue;
+    border-radius: 20px;
+}
+.completed {
+    opacity: .5;
+    text-decoration: line-through;
+}
+
+
+</style>
