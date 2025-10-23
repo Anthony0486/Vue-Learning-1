@@ -5,7 +5,7 @@
     <input type="text" placeholder="Ecrire une tâche" v-model="taskName"> 
     <button :disabled="taskName == 0" @click="addTask">Ajouter tâche</button>
 </form>
-<div v-if="tasks.length == 0" style="text-align: center;">Vous n'avez aucunes tâche à faire :(</div>
+<div v-if="tasks.length == 0">Vous n'avez aucunes tâche à faire :(</div>
 <div v-esle>
 <ul>
     <li 
@@ -65,43 +65,8 @@ const sortedTasks = () => {
     return sortedTasks
 }
 
-
-
-
 </script>
 
-<style>
-h1 {
-    text-align: center;
-    color: teal;
-}
-
-form {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-}
-
-ul {
-    text-align: center;
-    list-style: none;
-}
 
 
-input {
-    background-color: gray;
-    
-    }
 
-button {
-    background-color: teal;
-    color: aliceblue;
-    border-radius: 20px;
-}
-.completed {
-    opacity: .5;
-    text-decoration: line-through;
-}
-
-
-</style>

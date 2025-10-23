@@ -1,1 +1,35 @@
+h1 {
+    text-align: center;
+    color: teal;
+    background-color: gainsboro;
+    border-radius: 10px;
+    border: solid 1px;
+}
+
+form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    background-color: gainsboro;
+}
+
+ul {
+    text-align: center;
+    list-style: none;
+}
+
+input {
+    background-color: gainsboro;
+    
+    }
+
+button {
+    background-color: teal;
+    color: aliceblue;
+    border-radius: 20px;
+}
+.completed {
+    opacity: .5;
+    text-decoration: line-through;
+}
 
